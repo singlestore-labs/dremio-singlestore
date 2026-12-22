@@ -64,6 +64,6 @@ Setup instructions: [HOWTO Sign Our Releases with Azure Trusted Artifacts](https
 
 ## Finalize the release
 
-1. Open the draft on the [Releases](https://github.com/memsql/dremio-singlestore/releases) page.
+1. Open the draft on the [Releases](https://github.com/singlestore-labs/dremio-singlestore/releases) page.
 2. Edit the release notes as needed.
 3. Publish the release.
