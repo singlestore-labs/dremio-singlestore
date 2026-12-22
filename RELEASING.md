@@ -42,7 +42,9 @@ The workflow fails before building if the tag does not match the `pom.xml` versi
 
 The JAR is signed with Azure Artifact Signing (Trusted Signing) through [Jsign](https://github.com/ebourg/jsign) and `jarsigner`, using Workload Identity Federation.
 
-Signing is optional. If any of the secrets or variables below is missing, the workflow skips signing, logs a warning, and publishes an **unsigned** JAR.
+**Signing is currently disabled.** A signed JAR fails to load in Dremio 24.3.2 (`SecurityException: signer information does not match signer information of other classes in the same package`), because the plugin class lives in `com.dremio.exec.store.jdbc.conf`, a package Dremio's own unsigned JARs also use. To re-enable signing, move the plugin to its own package and then set the repository variable `SIGN_RELEASE` to `true`.
+
+Signing runs only when `SIGN_RELEASE` is `true`. If it is, and any of the secrets or variables below is missing, the workflow skips signing, logs a warning, and publishes an **unsigned** JAR.
 
 ### Required GitHub Actions secrets
 
