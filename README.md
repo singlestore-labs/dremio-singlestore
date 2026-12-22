@@ -61,4 +61,4 @@ This build targets Dremio 24.3.2. Dremio 24.3 moved `CredentialsService` to `com
 3. Download the [SingleStore JDBC driver](https://github.com/memsql/S2-JDBC-Connector/releases/download/v1.0.1/singlestore-jdbc-client-1.0.1.jar) and put in the `$DREMIO_HOME/jars/3rdparty` folder.
 4. Restart Dremio.
 
-Prebuilt plugin JARs are attached to [GitHub Releases](https://github.com/memsql/dremio-singlestore/releases). See [RELEASING.md](RELEASING.md) for how releases are published.
+Prebuilt plugin JARs are attached to [GitHub Releases](https://github.com/singlestore-labs/dremio-singlestore/releases). See [RELEASING.md](RELEASING.md) for how releases are published.
