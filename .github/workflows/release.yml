@@ -37,11 +37,16 @@ jobs:
       - name: Build
         run: mvn -B clean package -DskipTests
 
-      # Signing is optional: it runs only when the Azure Artifact Signing secrets
-      # and variables are configured for the repository (see RELEASING.md).
+      # Signing is currently OFF. It runs only when the repository variable
+      # SIGN_RELEASE is 'true' AND the Azure Artifact Signing secrets and variables
+      # are configured (see RELEASING.md). A signed JAR cannot be loaded by Dremio
+      # while the plugin shares the com.dremio.exec.store.jdbc.conf package with
+      # Dremio's own unsigned classes (SecurityException: signer information does
+      # not match).
       - name: Check signing configuration
         id: signing
         env:
+          SIGN_RELEASE: ${{ vars.SIGN_RELEASE }}
           AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
           AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
           AZURE_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
@@ -49,7 +54,10 @@ jobs:
           AZURE_SIGNING_ACCOUNT: ${{ vars.AZURE_SIGNING_ACCOUNT }}
           AZURE_SIGNING_PROFILE: ${{ vars.AZURE_SIGNING_PROFILE }}
         run: |
-          if [[ -n "$AZURE_CLIENT_ID" && -n "$AZURE_TENANT_ID" && -n "$AZURE_SUBSCRIPTION_ID" && \
+          if [[ "$SIGN_RELEASE" != "true" ]]; then
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Signing is disabled (repository variable SIGN_RELEASE is not 'true'); the release JAR will NOT be signed."
+          elif [[ -n "$AZURE_CLIENT_ID" && -n "$AZURE_TENANT_ID" && -n "$AZURE_SUBSCRIPTION_ID" && \
                 -n "$AZURE_SIGNING_ENDPOINT" && -n "$AZURE_SIGNING_ACCOUNT" && -n "$AZURE_SIGNING_PROFILE" ]]; then
             echo "enabled=true" >> "$GITHUB_OUTPUT"
           else
